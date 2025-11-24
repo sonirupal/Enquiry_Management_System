@@ -1,0 +1,18 @@
+.enquiry-card {
+  border-radius: 10px;
+  border: 1px solid #e3e3e3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enquiry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-title {
+  font-size: 18px;
+}
+
+p {
+  margin-bottom: 6px;
+}

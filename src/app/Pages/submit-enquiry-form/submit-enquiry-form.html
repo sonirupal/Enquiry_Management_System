@@ -1,0 +1,93 @@
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card shadow-lg p-4 form-card">
+
+    <h3 class="text-center mb-4 text-primary fw-bold">
+      ✨ Submit Enquiry
+    </h3>
+
+    <form [formGroup]="enquiryForm" (ngSubmit)="onSubmit()">
+
+      <div class="row g-3">
+
+        <!-- Name -->
+        <div class="col-md-6">
+          <label class="form-label">Customer Name</label>
+          <input type="text" formControlName="customerName" class="form-control" placeholder="Enter full name" />
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label class="form-label">Email Address</label>
+          <input type="email" formControlName="customerEmail" class="form-control" placeholder="example@email.com" />
+        </div>
+
+        <!-- Phone -->
+        <div class="col-md-6">
+          <label class="form-label">Phone Number</label>
+          <input type="text" formControlName="customerPhone" class="form-control" placeholder="9876543210" />
+        </div>
+
+        <!-- Enquiry Type -->
+        <div class="col-md-6">
+          <label class="form-label">Enquiry Type</label>
+          <input type="text" formControlName="enquiryType" class="form-control" placeholder="Course / Service" />
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-6">
+          <label class="form-label">Category</label>
+          <select formControlName="categoryId" class="form-select">
+            <option value="">Select Category</option>
+            @for (cat of categories; track cat.categoryId) {
+              <option [value]="cat.categoryId">{{ cat.categoryName }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-6">
+          <label class="form-label">Status</label>
+          <select formControlName="statusId" class="form-select">
+            <option value="">Select Status</option>
+            @for (stat of statuses; track stat.statusId) {
+              <option [value]="stat.statusId">{{ stat.statusName }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Follow-up Date -->
+        <div class="col-md-6">
+          <label class="form-label">Follow Up Date</label>
+          <input type="date" formControlName="followUpDate" class="form-control" />
+        </div>
+
+        <!-- Message -->
+        <div class="col-12">
+          <label class="form-label">Message</label>
+          <textarea formControlName="message" rows="3" class="form-control"
+            placeholder="Write enquiry details..."></textarea>
+        </div>
+
+        <!-- Feedback -->
+        <div class="col-12">
+          <label class="form-label">Feedback (Optional)</label>
+          <textarea formControlName="feedback" rows="2" class="form-control"></textarea>
+        </div>
+
+      </div>
+
+      <!-- BUTTONS SECTION -->
+      <div class="text-end mt-4">
+        <button type="submit" class="btn btn-success px-4 me-2">
+          Save
+        </button>
+
+        <button type="button" class="btn btn-secondary px-4" (click)="enquiryForm.reset()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
